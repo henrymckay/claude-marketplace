@@ -1,0 +1,34 @@
+{
+  "name": "henrymckay",
+  "owner": {
+    "name": "henrymckay"
+  },
+  "metadata": {
+    "description": "Plugins that let Claude carry a project from a short prompt to checked work, and keep the plugins themselves improving."
+  },
+  "plugins": [
+    {
+      "name": "develop-plugin",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/henrymckay/claude-develop-plugin.git",
+        "path": "plugins/develop-plugin",
+        "sha": "a37d9715e3d57785a5951f51c05c65d5887caaa6"
+      },
+      "description": "Make, change, check, mend and share Claude Code plugins and skills without their becoming a mess, and record the faults they show in use."
+    },
+    {
+      "name": "manage-project",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/henrymckay/claude-manage-project.git",
+        "path": "plugins/manage-project",
+        "sha": "f3a295fa5ca5ef64ff572168e31d201bf00a3b72"
+      },
+      "description": "Plan, build, review and maintain a project on the right model for each stage, going on alone where you leave and keeping private data safe; git and writing conventions."
+    }
+  ],
+  "renames": {
+    "maintain-plugin": "develop-plugin"
+  }
+}
