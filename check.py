@@ -12,6 +12,7 @@ NAME = "henrymckay"
 LIST = ".claude-plugin/marketplace.json"
 ROOT = Path(__file__).resolve().parent
 CLAUDE = os.environ.get("CLAUDE", "claude").split()
+BASE = os.environ.get("BASE", "origin/main")
 FULL_SHA = re.compile(r"[0-9a-f]{40}")
 
 
@@ -37,7 +38,7 @@ def commits(listed: dict) -> dict[str, str]:
 
 
 def commit_fault(plugin: dict, before: str | None) -> str | None:
-    """Say what is wrong with the commit an entry names, given the one the default branch's list names."""
+    """Say what is wrong with the commit an entry names, given the one the list named before."""
     source, name = plugin["source"], plugin["name"]
     url = source.get("url") or f"https://github.com/{source['repo']}.git"
     manifest = f"{source.get('path', '')}/.claude-plugin/plugin.json".lstrip("/")
@@ -62,7 +63,7 @@ def main() -> None:
     unpinned = sorted(plugin["name"] for plugin in listed["plugins"] if not is_pinned(plugin["source"]))
     if unpinned:
         sys.exit(f"not pinned to a full commit: {', '.join(unpinned)}")
-    base = git("show", f"origin/main:{LIST}")
+    base = git("show", f"{BASE}:{LIST}")
     before = commits(json.loads(base)) if base else {}
     faults = [fault for plugin in listed["plugins"] if (fault := commit_fault(plugin, before.get(plugin["name"])))]
     if faults:

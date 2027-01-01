@@ -15,4 +15,5 @@ jobs:
       - name: Check that the list is valid and every plugin installs
         run: python3 check.py
         env:
+          BASE: ${{ github.event_name == 'push' && github.event.before || 'origin/main' }}
           CLAUDE: npx --yes @anthropic-ai/claude-code@2.1.358

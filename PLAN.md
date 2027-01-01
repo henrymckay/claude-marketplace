@@ -32,7 +32,7 @@ Each has its check, and what the check showed.
 - **D3 The check installs for real**, over validation alone: `claude plugin validate --strict` passed a list naming a commit that does not exist (tried 2027-01-01, Claude Code 2.1.358).
 - **D4 The Mac updates these plugins by itself**, over the two manual commands (the owner, 2027-01-01): only a commit put in this list can arrive.
 - **D5 The old list in `claude` drops both plugins** once the Mac and the account have moved (the owner, 2027-01-01), so that each release is recorded in one place.
-  The old list maps both to `null` under `renames`, so a machine still on it is told they were removed, and loses their settings there, until it is moved.
+  The old list maps both to `null` under `renames`, so a machine following its `main` is told they were removed, and loses their settings there, until it is moved; one pinned to a release such as `v0.5` hears nothing and stays as it is.
 
 ## Depends on
 

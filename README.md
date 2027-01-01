@@ -23,7 +23,8 @@ claude plugin install manage-project@henrymckay
 Restart Claude Code, since a session keeps the plugins it started with.
 
 If these plugins came from `henrymckay/claude` before, Claude Code refuses the first command, since both lists are named `henrymckay`.
-In `~/.claude/settings.json`, under `extraKnownMarketplaces`, change the `henrymckay` entry's `repo` to `henrymckay/claude-marketplace`, then run the three commands.
+In `~/.claude/settings.json`, under `extraKnownMarketplaces`, change the `henrymckay` entry's `repo` to `henrymckay/claude-marketplace` and delete its `ref` if it has one.
+Then run the three commands, and the ones under [Update](#-update) by hand, since a plugin already installed stays at its old version.
 
 > [!WARNING]
 > Do not remove the old marketplace to make room: that uninstalls its plugins and deletes their saved options.
