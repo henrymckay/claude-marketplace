@@ -11,12 +11,15 @@ Each has its check, and what the check showed.
 
 - **R1 Only the list** — this repository's one job is to be where the plugins are installed from; it holds no plugin, and each rebuilt plugin joins when ready.
   - Check: every entry names another repository and one full commit, by `python3 check.py`, on each push and pull request.
+  - Showed, 2027-01-01: passed here and on GitHub; seen to fail on an entry naming no commit.
 - **R2 Claude Code** — `develop-plugin` and `manage-project` install and update from here on the owner's Mac, under the names they had (`<plugin>@henrymckay`), with nothing uninstalled on the way.
   - Check: `check.py` installs every listed plugin into an empty set-up; the move itself is rehearsed in a throwaway set-up, then done on the Mac.
+  - Showed, 2027-01-01: both installed, here and on GitHub with no login; seen to fail on a commit that does not exist.
+    The move: `claude plugin marketplace add` refused a second repository under the same name, so the Mac's `extraKnownMarketplaces` entry was changed first and the list added after; both plugins stayed installed and enabled, at 0.8.0 and 0.4.0, and in the rehearsal a saved option stayed too.
 - **R3 The account** — the owner's claude.ai account has both plugins from here, and a new version reaches it.
   - Check: the owner adds the marketplace there; the versions the account sends to the Mac are then read from the Mac.
 - **R4 No stale pointer** — nothing in `claude-develop-plugin` or `claude-manage-project` still names the `claude` repository as where to install from.
-  - Check: a search of both for `henrymckay/claude` followed by anything but `-`.
+  - Check: a search of both for `henrymckay/claude` followed by anything but `-`, each hit read: only links to `claude`'s history and earlier decisions may stay.
 
 ## Decisions
 
@@ -38,14 +41,19 @@ Each has its check, and what the check showed.
 
 No credential is held or used.
 
+## Not checked
+
+- **An update arriving by itself** on the Mac or the account, since no plugin has had a new version since the move; the next release shows it.
+- **A session started after the move**: the plugins show as enabled, and their installed files did not change.
+
 ## Assumptions
 
 - **A1 What may change next is the plugins listed and the Claude Code version the check pins**: each is one line, the first in `marketplace.json` and the second in the workflow.
 
 ## Milestones
 
-- [ ] **M1 The list and its check** — R1, R2; done when the check passes on GitHub and was seen to fail on a bad list.
-- [ ] **M2 The Mac** — R2; done when both plugins are installed from here and load.
+- [x] **M1 The list and its check** — R1, R2; done when the check passes on GitHub and was seen to fail on a bad list.
+- [x] **M2 The Mac** — R2; done when both plugins are installed from here and load.
 - [ ] **M3 The account** — R3; done when the owner has added it and the versions are read back.
 - [ ] **M4 The pointers** — R4, D5; done when the search is clean and the old list holds neither plugin.
 - [ ] **M5 The finish** — done when a fresh reader has read it and its findings are answered.
