@@ -22,6 +22,12 @@ claude plugin install manage-project@henrymckay
 
 Restart Claude Code, since a session keeps the plugins it started with.
 
+If these plugins came from `henrymckay/claude` before, Claude Code refuses the first command, since both lists are named `henrymckay`.
+In `~/.claude/settings.json`, under `extraKnownMarketplaces`, change the `henrymckay` entry's `repo` to `henrymckay/claude-marketplace`, then run the three commands.
+
+> [!WARNING]
+> Do not remove the old marketplace to make room: that uninstalls its plugins and deletes their saved options.
+
 ### On a claude.ai account
 
 1. On claude.ai, open Customize, then Plugins.
@@ -39,10 +45,11 @@ A new version arrives only once this list names its commit.
 
 - **By itself** — in Claude Code, run `/plugin`, open Marketplaces and turn on auto-update for `henrymckay`; on claude.ai, turn on Sync automatically on the marketplace's page.
   Both are off until turned on.
-- **By hand** — in Claude Code, run the two commands below and restart; on claude.ai, choose Check for updates.
+- **By hand** — in Claude Code, run the commands below and restart; on claude.ai, choose Check for updates.
 
 ```bash
 claude plugin marketplace update henrymckay
+claude plugin update develop-plugin@henrymckay
 claude plugin update manage-project@henrymckay
 ```
 
@@ -56,12 +63,16 @@ claude plugin update manage-project@henrymckay
 python3 check.py
 ```
 
-[`check.py`](check.py) validates the list, refuses an entry that names no full commit, and installs every plugin into an empty set-up.
+[`check.py`](check.py) validates the list, then installs every plugin into an empty set-up.
+It refuses:
+
+- a list not named `henrymckay`;
+- an entry that names no full commit, or one not merged in the plugin's repository;
+- a new commit whose plugin has the same `version` as the one listed before.
+
 It needs `claude`, `git` and Python 3.10 or later.
 
-> [!WARNING]
-> Remove a plugin's entry only once no install needs it.
-> Removing the marketplace from a machine uninstalls its plugins and deletes their saved options.
+To take a plugin out, delete its entry once no install needs it, and add its name to `renames` with the value `null`, so that a machine which still has it is told.
 
 ## 🗂️ Records
 
